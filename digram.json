@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "author": "Smart Plant Watering",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht", "top": -120, "left": 170, "attrs": { "temperature": "26", "humidity": "55" } },
+    { "type": "wokwi-potentiometer", "id": "soil", "top": -130, "left": -180, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay", "top": 250, "left": 170, "attrs": {} },
+    { "type": "wokwi-led", "id": "pump", "top": 350, "left": 330, "attrs": { "color": "blue", "label": "Pump" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 420, "left": 320, "attrs": { "value": "330" } }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+
+    [ "dht:VCC", "esp:3V3", "red", [ "v20", "h-120" ] ],
+    [ "dht:SDA", "esp:D4", "orange", [ "v30", "h-100" ] ],
+    [ "dht:GND", "esp:GND.1", "black", [ "v40", "h-80" ] ],
+
+    [ "soil:VCC", "esp:3V3", "red", [ "v20", "h60" ] ],
+    [ "soil:SIG", "esp:D34", "green", [ "v30", "h50" ] ],
+    [ "soil:GND", "esp:GND.1", "black", [ "v40", "h40" ] ],
+
+    [ "relay:VCC", "esp:VIN", "red", [ "v-10", "h-80" ] ],
+    [ "relay:GND", "esp:GND.1", "black", [ "v-20", "h-90" ] ],
+    [ "relay:IN", "esp:D18", "blue", [ "v-30", "h-100" ] ],
+
+    [ "relay:COM", "esp:VIN", "red", [ "v-40", "h-110" ] ],
+    [ "relay:NO", "pump:A", "purple", [ "v20", "h60" ] ],
+    [ "pump:C", "r1:1", "black", [ "v10" ] ],
+    [ "r1:2", "esp:GND.1", "black", [ "v30", "h-200" ] ]
+  ],
+  "dependencies": {}
+}
